@@ -1,32 +1,23 @@
-# Catálogo audiovisual — Unidad 2 POO
+# Cat�logo audiovisual � Unidad 4 POO
 
-Proyecto Java de consola que practica herencia, asociación, composición y polimorfismo.
+Proyecto Java 17 que ampl�a el cat�logo de la Unidad 2 con lectura y escritura CSV, una interfaz de consola separada del modelo, una capa de servicio y pruebas JUnit 5.
 
-## Requisitos
-- JDK 17 o posterior.
-- Eclipse IDE con soporte Java.
+## Funcionalidad
+- Lee y guarda contenidos en data/contenidos.csv.
+- Persiste relaciones en archivos CSV separados: actores-pel�culas, temporadas-series e investigadores-documentales.
+- Registra pel�culas, series, documentales, videos de YouTube y cortometrajes; permite buscar y listar.
+- Usa CsvCatalogoRepository a trav�s de la interfaz CatalogoRepository.
 
-## Importar y ejecutar
-1. Clona este repositorio.
-2. En Eclipse, usa File > Import > Existing Projects into Workspace y selecciona la carpeta.
-3. Configura JDK 17 o posterior.
-4. Ejecuta ups.poo.app.CatalogoApp.
+## Arquitectura y SOLID
+model contiene entidades y reglas; repository define persistencia CSV; service aplica operaciones del cat�logo; view maneja consola; controller coordina el flujo. La inyecci�n de CatalogoRepository aplica DIP; la abstracci�n ContenidoAudiovisual permite extender tipos; la separaci�n de capas aplica SRP. Las clases de dominio conservan asociaciones con listas inmutables al exponerlas.
 
-Desde terminal: javac -d out $(find src/main/java -name '*.java') y java -cp out ups.poo.app.CatalogoApp.
+## Ejecutar
+Requisitos: JDK 17 y Maven.
 
-## Funcionalidad y relaciones
-- Actor se asocia con Pelicula; Investigador se asocia con Documental.
-- SerieDeTV compone sus objetos Temporada.
-- VideoYouTube y Cortometraje heredan de ContenidoAudiovisual.
-- El menú permite registrar obras, añadir participantes y temporadas y consultar el catálogo mediante polimorfismo.
+Comandos: mvn test; mvn package; java -cp target/classes ups.poo.app.CatalogoApp
 
-## Diagrama UML
-Consulta docs/diagrama_clases.svg.
+## Pruebas y diagrama
+Las pruebas cubren CSV con comas y comillas, detecci�n de datos mal formados, persistencia de relaciones, b�squeda y duplicados. Diagrama actualizado: docs/diagrama_clases.mmd. El SVG existente corresponde a la Unidad 2.
 
-## Verificación
-Compilado con JDK 26.0.1 sin errores; se ejecutó el menú y se comprobaron los resúmenes de ambas subclases.
-
-## Historial
-El repositorio contiene más de tres commits con cambios separados para el modelo, las relaciones, las subclases y la aplicación.
-
-Repositorio: https://github.com/jamesnefi0-hue/poo-unidad2-catalogo-audiovisual
+## L�mite del formato
+Las filas CSV se leen por l�nea; no se admiten saltos de l�nea dentro de un campo. Comas y comillas s� se escapan.

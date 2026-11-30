@@ -1,7 +1,2 @@
 package ups.poo.model;
-
-public record Actor(String nombre, String nacionalidad) {
-    public Actor {
-        if (nombre == null || nombre.isBlank()) throw new IllegalArgumentException("Nombre requerido");
-    }
-}
+public record Actor(String nombre,String nacionalidad){public Actor{if(nombre==null||nombre.isBlank())throw new IllegalArgumentException("Nombre requerido");nombre=nombre.trim();nacionalidad=nacionalidad==null?"":nacionalidad.trim();}}

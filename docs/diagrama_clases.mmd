@@ -1,0 +1,29 @@
+classDiagram
+class ContenidoAudiovisual
+class Pelicula
+class SerieDeTV
+class Documental
+class VideoYouTube
+class Cortometraje
+class Actor
+class Temporada
+class Investigador
+class Catalogo
+class CatalogoRepository
+class CsvCatalogoRepository
+class CatalogoService
+class ConsolaView
+class CatalogoController
+ContenidoAudiovisual <|-- Pelicula
+ContenidoAudiovisual <|-- SerieDeTV
+ContenidoAudiovisual <|-- Documental
+ContenidoAudiovisual <|-- VideoYouTube
+ContenidoAudiovisual <|-- Cortometraje
+Pelicula o-- Actor
+SerieDeTV o-- Temporada
+Documental o-- Investigador
+Catalogo o-- ContenidoAudiovisual
+CatalogoRepository <|.. CsvCatalogoRepository
+CatalogoService --> CatalogoRepository
+CatalogoController --> CatalogoService
+CatalogoController --> ConsolaView

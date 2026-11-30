@@ -1,0 +1,3 @@
+package ups.poo.repository;
+import org.junit.jupiter.api.Test;import java.util.List;import static org.junit.jupiter.api.Assertions.*;
+class CsvCodecTest{@Test void idaYVueltaConComasYComillas(){var x=List.of("Tít., 1","Ella dijo \"sí\"");assertEquals(x,CsvCodec.leer(CsvCodec.escribir(x)));}@Test void detectaComillasSinCerrar(){assertThrows(IllegalArgumentException.class,()->CsvCodec.leer("\"incompleto"));}}

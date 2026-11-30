@@ -1,0 +1,3 @@
+package ups.poo.model;
+import org.junit.jupiter.api.Test;import static org.junit.jupiter.api.Assertions.*;
+class CatalogoTest{@Test void rechazaContenidoDuplicado(){var c=new Catalogo();c.agregar(new Pelicula("La llegada",2016,116));assertThrows(IllegalArgumentException.class,()->c.agregar(new Pelicula("la llegada",2016,116)));}@Test void buscaSinDistinguirMayusculas(){var c=new Catalogo();c.agregar(new Pelicula("La llegada",2016,116));assertEquals(1,c.buscar("LLEGADA").size());}}
